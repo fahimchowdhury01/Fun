@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will You Be My Valentine? 💖</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff4e8b, #ff99cc);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        max-width: 90%;
+        position: relative;
+      }
+
+      h1 {
+        color: #ff2e63;
+      }
+
+      img {
+        width: 200px;
+        height: 250px;
+        border-radius: 15px;
+        object-fit: cover;
+        margin: 15px 0;
+        padding: 20px;
+      }
+      button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+      }
+
+      #yesBtn {
+        background: #ff2e63;
+        color: white;
+      }
+
+      #noBtn {
+        background: #333;
+        color: white;
+        position: relative;
+      }
+
+      /* Shake animation */
+      @keyframes shake {
+        0% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        50% {
+          transform: translateX(5px);
+        }
+        75% {
+          transform: translateX(-5px);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      .shake {
+        animation: shake 0.3s;
+      }
+
+      .message {
+        font-size: 22px;
+        color: #ff2e63;
+        margin-top: 15px;
+        display: none;
+        font-weight: bold;
+      }
+
+      /* Floating Hearts */
+      .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 5s linear infinite;
+        color: red;
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(100vh);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-10vh);
+          opacity: 0;
+        }
+      }
+
+      /* Fireworks */
+      .firework {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: gold;
+        border-radius: 50%;
+        animation: explode 1s ease-out forwards;
+      }
+
+      @keyframes explode {
+        to {
+          transform: scale(8);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Will You Be My Valentine? ❤️</h1>
+
+      <!-- Replace with her photo -->
+      <img src="Image.png" alt="Her Photo" />
+
+      <div>
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😢</button>
+      </div>
+
+      <div class="message" id="loveMessage">
+        YOU SAID YES!!! 💕✨ I LOVE YOU SO MUCH 😭❤️
+      </div>
+    </div>
+
+    <!-- Optional romantic music -->
+    <audio id="bgMusic" src="music.mp3"></audio>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const message = document.getElementById("loveMessage");
+      const music = document.getElementById("bgMusic");
+
+      let yesScale = 1;
+
+      const noTexts = [
+        "No 😢",
+        "Are you sure? 😏",
+        "Really sure?? 🥺",
+        "Think again 😭",
+        "Last chance 😤",
+        "You can't catch me 😜",
+      ];
+
+      let textIndex = 0;
+
+      /* Move No Button */
+      function moveNoButton() {
+        const container = document.querySelector(".container");
+        const rect = container.getBoundingClientRect();
+
+        const maxX = rect.width - noBtn.offsetWidth;
+        const maxY = rect.height - noBtn.offsetHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+
+        // Change text
+        textIndex = (textIndex + 1) % noTexts.length;
+        noBtn.innerText = noTexts[textIndex];
+
+        // Shake effect
+        noBtn.classList.add("shake");
+        setTimeout(() => noBtn.classList.remove("shake"), 300);
+
+        // Make YES button bigger
+        yesScale += 0.1;
+        yesBtn.style.transform = `scale(${yesScale})`;
+      }
+
+      noBtn.addEventListener("mouseover", moveNoButton);
+      noBtn.addEventListener("touchstart", function (e) {
+        e.preventDefault();
+        moveNoButton();
+      });
+
+      /* YES CLICK */
+      yesBtn.addEventListener("click", () => {
+        message.style.display = "block";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+
+        music.play();
+        launchFireworks();
+      });
+
+      /* Floating Hearts */
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }
+
+      setInterval(createHeart, 500);
+
+      /* Fireworks */
+      function launchFireworks() {
+        for (let i = 0; i < 25; i++) {
+          const firework = document.createElement("div");
+          firework.classList.add("firework");
+          firework.style.left = Math.random() * 100 + "vw";
+          firework.style.top = Math.random() * 100 + "vh";
+          document.body.appendChild(firework);
+
+          setTimeout(() => firework.remove(), 1000);
+        }
+      }
+    </script>
+  </body>
+</html>
